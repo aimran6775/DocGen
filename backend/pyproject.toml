@@ -1,0 +1,88 @@
+[tool.poetry]
+name = "docuflow-backend"
+version = "1.0.0"
+description = "DocuFlow AI - Backend API for document automation"
+authors = ["DocuFlow Team"]
+readme = "README.md"
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.34.0"}
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.36"}
+asyncpg = "^0.30.0"
+alembic = "^1.14.0"
+pydantic = "^2.10.0"
+pydantic-settings = "^2.6.0"
+python-multipart = "^0.0.19"
+python-docx = "^1.1.2"
+pandas = "^2.2.3"
+openpyxl = "^3.1.5"
+xlrd = "^2.0.1"
+celery = {extras = ["redis"], version = "^5.4.0"}
+redis = "^5.2.0"
+openai = "^1.58.0"
+httpx = "^0.28.0"
+python-magic = "^0.4.27"
+structlog = "^24.4.0"
+tenacity = "^9.0.0"
+aiofiles = "^24.1.0"
+boto3 = "^1.35.0"
+aiosqlite = "^0.20.0"
+docx2pdf = "^0.1.8"
+requests = "^2.32.5"
+fpdf2 = "^2.8.5"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+pytest-asyncio = "^0.24.0"
+pytest-cov = "^6.0.0"
+httpx = "^0.28.0"
+black = "^24.10.0"
+isort = "^5.13.2"
+flake8 = "^7.1.0"
+mypy = "^1.13.0"
+watchdog = "^6.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+  | alembic
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+skip = ["alembic"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

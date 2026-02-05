@@ -1,0 +1,23 @@
+# Development overrides
+version: '3.8'
+
+services:
+  api:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./backend:/app
+    environment:
+      - DEBUG=true
+
+  worker:
+    command: watchmedo auto-restart --directory=/app --pattern=*.py --recursive -- celery -A app.worker.celery_app worker --loglevel=info --concurrency=2
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    command: pnpm dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
